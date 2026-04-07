@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LTC Savings Needs Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Financial Planning Tool</p>
+      <h1>Long-Term Care<br /><em>Savings Needs</em> Calculator</h1>
+      <p class="subtitle">Estimate how much you need to save today to cover future long-term care costs.</p>
+    </header>
+
+    <section class="card inputs">
+      <h2>Your Information</h2>
+      <div class="field-grid">
+
+        <div class="field">
+          <label for="currentAge">Current Age</label>
+          <input type="number" id="currentAge" value="50" min="18" max="100" />
+        </div>
+
+        <div class="field">
+          <label for="ltcStartAge">LTC Starting Age</label>
+          <input type="number" id="ltcStartAge" value="85" min="50" max="110" />
+        </div>
+
+        <div class="field">
+          <label for="ltcEndAge">LTC Ending Age</label>
+          <input type="number" id="ltcEndAge" value="89" min="50" max="120" />
+        </div>
+
+        <div class="field">
+          <label for="inflationRate">Annualized Inflation Rate (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="inflationRate" value="3.00" min="0" max="20" step="0.01" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="investmentReturn">Annualized Investment Return (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="investmentReturn" value="8.00" min="0" max="30" step="0.01" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="currentAnnualCost">Current Annual Cost of Care ($)</label>
+          <div class="input-wrap">
+            <span class="unit prefix">$</span>
+            <input type="number" id="currentAnnualCost" value="224980" min="0" step="100" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card outputs">
+      <h2>Your Results</h2>
+      <div class="results-grid">
+
+        <div class="result-block accent">
+          <p class="result-label">Lump Sum Needed at LTC Starting Age</p>
+          <p class="result-value" id="lumpSumAtStart">—</p>
+        </div>
+
+        <div class="result-block">
+          <p class="result-label">Lump Sum Needed Today</p>
+          <p class="result-value" id="lumpSumToday">—</p>
+        </div>
+
+        <div class="result-block">
+          <p class="result-label">Required Annual Savings (starting at $0 today)</p>
+          <p class="result-value" id="annualSavings">—</p>
+        </div>
+
+      </div>
+
+      <div class="assumptions">
+        <p class="assumptions-label">Calculated assumptions</p>
+        <div class="assumption-chips">
+          <span id="chipYears"></span>
+          <span id="chipLtcYears"></span>
+          <span id="chipRealReturn"></span>
+          <span id="chipInflatedCost"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>This calculator provides estimates for illustrative purposes only and does not constitute financial advice.</p>
+    </footer>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
